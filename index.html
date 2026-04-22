@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpétua Crochê — Feito com amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;1,300&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE9;
+    --cream-dark: #EDE4DA;
+    --teal: #4E8C7E;
+    --teal-dark: #3A6B60;
+    --teal-light: #6BA898;
+    --teal-muted: #C5DDD8;
+    --white: #FDFAF7;
+    --text-dark: #2C3E35;
+    --text-mid: #5A7068;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(245,239,233,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(78,140,126,0.12);
+    transition: padding .3s;
+  }
+  nav .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  nav .logo-text span { font-style: italic; font-size: 0.75em; display: block; color: var(--teal-light); letter-spacing: 0.12em; text-transform: lowercase; }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    position: relative; transition: color .3s;
+  }
+  nav ul a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--teal);
+    transform: scaleX(0); transition: transform .3s;
+  }
+  nav ul a:hover { color: var(--teal); }
+  nav ul a:hover::after { transform: scaleX(1); }
+  nav .nav-cta {
+    background: var(--teal); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 10px 24px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background .3s, transform .2s;
+  }
+  nav .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px 60px;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--teal-light); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 40px; height: 1px; background: var(--teal-light);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--teal-dark);
+    margin-bottom: 30px;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero p {
+    font-size: 1rem; line-height: 1.75;
+    color: var(--text-mid); max-width: 440px;
+    margin-bottom: 50px;
+  }
+  .hero-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 16px 38px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: all .3s; text-decoration: none; display: inline-block;
+    box-shadow: 0 8px 30px rgba(78,140,126,0.28);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(78,140,126,0.38); }
+  .btn-ghost {
+    background: transparent; color: var(--teal);
+    border: 1.5px solid var(--teal);
+    cursor: pointer;
+    padding: 16px 38px; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: all .3s; text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { background: var(--teal); color: var(--white); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--teal-muted);
+  }
+  .hero-right .bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 30%, rgba(78,140,126,0.18) 0%, transparent 60%),
+      radial-gradient(circle at 75% 70%, rgba(78,140,126,0.12) 0%, transparent 55%);
+  }
+  .hero-right .yarn-deco {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .crochet-illustration {
+    width: 420px; height: 420px;
+    position: relative;
+  }
+  /* Big decorative circle motif */
+  .crochet-illustration svg { width: 100%; height: 100%; }
+
+  .hero-stat-strip {
+    position: absolute; bottom: 60px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 60px;
+    z-index: 2;
+    padding: 0 60px;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem; font-weight: 300;
+    color: var(--teal-dark); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-mid); margin-top: 6px;
+  }
+
+  /* ── WAVE DIVIDER ── */
+  .wave-divider { line-height: 0; }
+  .wave-divider svg { display: block; }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--white);
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--teal-light); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::after { content: ''; display: inline-block; width: 30px; height: 1px; background: var(--teal-light); }
+  .about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.2;
+    color: var(--teal-dark); margin-bottom: 24px;
+  }
+  .about h2 em { font-style: italic; }
+  .about p { color: var(--text-mid); line-height: 1.8; margin-bottom: 20px; }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--cream);
+    border-radius: 24px; padding: 50px;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: ''; position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid rgba(78,140,126,0.15);
+  }
+  .about-card::after {
+    content: ''; position: absolute;
+    top: -15px; right: -15px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(78,140,126,0.2);
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; line-height: 1; color: var(--teal-muted);
+    margin-bottom: -20px;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic;
+    color: var(--teal-dark); line-height: 1.6;
+  }
+  .about-author {
+    margin-top: 24px;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal-light);
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 100px 60px;
+    background: var(--cream);
+  }
+  .products-header { text-align: center; margin-bottom: 70px; }
+  .products-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300; color: var(--teal-dark);
+    margin-top: 16px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .product-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(78,140,126,0.15); }
+  .product-img {
+    height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-img.c1 { background: linear-gradient(135deg, #D4EBE6 0%, #B8D9D2 100%); }
+  .product-img.c2 { background: linear-gradient(135deg, #E8F3F0 0%, #C5DDD8 100%); }
+  .product-img.c3 { background: linear-gradient(135deg, #C9E0DB 0%, #A8CEC7 100%); }
+  .product-img.c4 { background: linear-gradient(135deg, #EBF5F2 0%, #D0E8E3 100%); }
+  .product-img.c5 { background: linear-gradient(135deg, #B8D9D2 0%, #9DC8C0 100%); }
+  .product-img.c6 { background: linear-gradient(135deg, #D8EDEA 0%, #BCD9D3 100%); }
+  .product-img svg { opacity: 0.7; }
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--teal); color: var(--white);
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 50px;
+  }
+  .product-info { padding: 24px 28px 28px; }
+  .product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400; color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+  .product-info p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--teal);
+  }
+  .add-btn {
+    background: var(--cream); color: var(--teal);
+    border: 1.5px solid var(--teal-muted);
+    border-radius: 50px; padding: 8px 18px;
+    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all .3s;
+  }
+  .add-btn:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--teal-dark);
+    padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  .process::before {
+    content: ''; position: absolute;
+    top: -100px; right: -100px; width: 500px; height: 500px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.05);
+  }
+  .process::after {
+    content: ''; position: absolute;
+    bottom: -80px; left: -80px; width: 350px; height: 350px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .process-header { text-align: center; margin-bottom: 70px; }
+  .process-header .section-tag { justify-content: center; color: var(--teal-muted); }
+  .process-header .section-tag::after { background: var(--teal-muted); }
+  .process-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300; color: var(--white);
+    margin-top: 16px;
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 40px; position: relative; z-index: 2;
+  }
+  .step { text-align: center; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: rgba(255,255,255,0.12); line-height: 1;
+    margin-bottom: -10px;
+  }
+  .step-icon {
+    width: 64px; height: 64px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--white);
+    margin-bottom: 12px; font-weight: 400;
+  }
+  .step p { font-size: 0.83rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--white); padding: 100px 60px;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 60px; }
+  .testimonials-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--teal-dark);
+    margin-top: 16px;
+  }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .tcard {
+    background: var(--cream);
+    border-radius: 20px; padding: 36px;
+    position: relative;
+  }
+  .tcard::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: var(--teal-muted);
+    position: absolute; top: 10px; right: 28px;
+    line-height: 1;
+  }
+  .stars { color: var(--teal); font-size: 1rem; margin-bottom: 18px; letter-spacing: 3px; }
+  .tcard p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+  .tcard-author { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--teal-muted);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--teal-dark);
+  }
+  .author-info strong { display: block; font-size: 0.85rem; color: var(--teal-dark); font-weight: 400; }
+  .author-info span { font-size: 0.73rem; color: var(--teal-light); letter-spacing: 0.06em; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--cream-dark);
+    padding: 120px 60px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(78,140,126,0.1);
+  }
+  .cta-section::after {
+    content: ''; position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(78,140,126,0.15);
+  }
+  .cta-section .section-tag { justify-content: center; }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300; color: var(--teal-dark);
+    margin: 16px 0 20px; line-height: 1.1;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--teal); }
+  .cta-section p { color: var(--text-mid); max-width: 520px; margin: 0 auto 48px; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 70px 60px 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--teal-muted);
+    margin-bottom: 16px;
+  }
+  .footer-brand .logo-text span { font-style: italic; font-size: 0.7em; color: var(--teal-light); display: block; }
+  .footer-brand p { font-size: 0.83rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.73rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 22px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul a {
+    text-decoration: none; color: rgba(255,255,255,0.35);
+    font-size: 0.85rem; transition: color .3s;
+  }
+  .footer-col ul a:hover { color: var(--teal-muted); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+  .social-links { display: flex; gap: 16px; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    font-size: 0.85rem; transition: all .3s;
+  }
+  .social-link:hover { border-color: var(--teal-muted); color: var(--teal-muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatYarn {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+  @keyframes drawWave {
+    from { stroke-dashoffset: 300; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .hero-left > * {
+    opacity: 0; animation: fadeUp .8s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero p { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+
+  .crochet-illustration { animation: floatYarn 6s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav ul, nav .nav-cta { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-stat-strip { position: static; padding: 40px 24px; gap: 30px; background: var(--cream-dark); flex-wrap: wrap; }
+    .about, .products, .testimonials { padding: 70px 24px; }
+    .about { grid-template-columns: 1fr; }
+    .products-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .process { padding: 70px 24px; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 60px 24px 30px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-text">perpétua<span>crochê</span></div>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pecas">Peças</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+  </ul>
+  <button class="nav-cta">Encomendar</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Artesanato feito à mão</div>
+    <h1>Arte que<br><em>aquece</em><br>a alma</h1>
+    <p>Cada laçada é uma história. Cada peça é única, criada com fio a fio, com amor e dedicação, para durar para sempre na sua vida.</p>
+    <div class="hero-actions">
+      <a href="#pecas" class="btn-primary">Ver Coleção</a>
+      <a href="#sobre" class="btn-ghost">Nossa história</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="bg-pattern"></div>
+    <div class="yarn-deco">
+      <div class="crochet-illustration">
+        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mandala crochet motif -->
+          <circle cx="210" cy="210" r="180" fill="none" stroke="rgba(78,140,126,0.15)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="140" fill="none" stroke="rgba(78,140,126,0.2)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="100" fill="none" stroke="rgba(78,140,126,0.25)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="60" fill="none" stroke="rgba(78,140,126,0.3)" stroke-width="1.5"/>
+          <!-- Petal shapes -->
+          <g fill="none" stroke="rgba(78,140,126,0.45)" stroke-width="2">
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(0,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(30,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(60,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(90,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(120,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(150,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(180,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(210,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(240,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(270,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(300,210,210)"/>
+            <ellipse cx="210" cy="140" rx="22" ry="48" transform="rotate(330,210,210)"/>
+          </g>
+          <!-- Inner petals -->
+          <g fill="rgba(78,140,126,0.12)" stroke="rgba(78,140,126,0.55)" stroke-width="1.5">
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(0,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(45,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(90,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(135,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(180,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(225,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(270,210,210)"/>
+            <ellipse cx="210" cy="172" rx="14" ry="30" transform="rotate(315,210,210)"/>
+          </g>
+          <!-- Center -->
+          <circle cx="210" cy="210" r="22" fill="rgba(78,140,126,0.25)" stroke="rgba(78,140,126,0.6)" stroke-width="2"/>
+          <circle cx="210" cy="210" r="10" fill="rgba(78,140,126,0.5)"/>
+          <!-- Outer ring dots -->
+          <g fill="rgba(78,140,126,0.5)">
+            <circle cx="210" cy="32" r="4" transform="rotate(0,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(30,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(60,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(90,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(120,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(150,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(180,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(210,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(240,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(270,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(300,210,210)"/>
+            <circle cx="210" cy="32" r="4" transform="rotate(330,210,210)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="hero-stat-strip">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Peças criadas</div></div>
+  <div class="stat"><div class="stat-num">8</div><div class="stat-label">Anos de experiência</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Feito à mão</div></div>
+  <div class="stat"><div class="stat-num">★ 5.0</div><div class="stat-label">Avaliação média</div></div>
+</div>
+
+<!-- WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="60">
+    <path d="M0,30 C240,55 480,5 720,30 C960,55 1200,5 1440,30 L1440,60 L0,60 Z" fill="#FDFAF7"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div>
+    <div class="section-tag">Nossa história</div>
+    <h2>Feito com <em>amor</em>,<br>entregue com carinho</h2>
+    <p>A Perpétua Crochê nasceu de uma paixão transformada em arte. Cada peça é cuidadosamente elaborada, escolhendo os melhores fios e cores para criar algo verdadeiramente especial.</p>
+    <p>Acreditamos que o artesanato tem o poder de conectar pessoas. Por isso, cada encomenda é tratada como única — ouvimos o seu gosto, entendemos a sua necessidade e criamos exatamente o que você sonha.</p>
+    <a href="#pecas" class="btn-primary" style="margin-top:12px;">Conhecer as peças</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <div class="quote-mark">"</div>
+      <p class="about-quote">Crochetar é escrever poesia com as mãos. Cada ponto é uma palavra, cada peça é um poema que vai morar no seu lar.</p>
+      <div class="about-author">— Perpétua, fundadora</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="pecas">
+  <div class="products-header">
+    <div class="section-tag" style="justify-content:center;">Coleção atual</div>
+    <h2>Peças que contam histórias</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img c1">
+        <div class="product-badge">Mais pedida</div>
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="38" stroke="#4E8C7E" stroke-width="2"/>
+          <circle cx="50" cy="50" r="25" stroke="#4E8C7E" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="12" fill="#4E8C7E" opacity="0.4"/>
+          <g stroke="#4E8C7E" stroke-width="1.5">
+            <ellipse cx="50" cy="24" rx="8" ry="16"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16" transform="rotate(60,50,50)"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16" transform="rotate(120,50,50)"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16" transform="rotate(180,50,50)"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16" transform="rotate(240,50,50)"/>
+            <ellipse cx="50" cy="24" rx="8" ry="16" transform="rotate(300,50,50)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Tapete Mandala</h3>
+        <p>Tapete redondo em fio 100% algodão, ideal para sala ou quarto.</p>
+        <div class="product-footer">
+          <span class="price">R$ 180</span>
+          <button class="add-btn">Encomendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img c2">
+        <svg width="90" height="100" viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="50" height="70" rx="10" stroke="#4E8C7E" stroke-width="2"/>
+          <path d="M30 30 Q45 20 60 30" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <path d="M30 45 Q45 35 60 45" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <path d="M30 60 Q45 50 60 60" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <circle cx="45" cy="78" r="5" fill="#4E8C7E" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Bolsa Boho</h3>
+        <p>Bolsa de palha com detalhes em crochê, fecho com botão de madeira.</p>
+        <div class="product-footer">
+          <span class="price">R$ 220</span>
+          <button class="add-btn">Encomendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img c3">
+        <div class="product-badge">Novo</div>
+        <svg width="110" height="80" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="20" width="100" height="45" rx="8" stroke="#4E8C7E" stroke-width="2"/>
+          <path d="M5 32 Q27.5 22 55 32 Q82.5 42 105 32" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <path d="M5 44 Q27.5 34 55 44 Q82.5 54 105 44" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <path d="M5 56 Q27.5 46 55 56 Q82.5 66 105 56" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Jogo Americano</h3>
+        <p>Conjunto com 4 jogos americanos em crochê, vários modelos e cores.</p>
+        <div class="product-footer">
+          <span class="price">R$ 120</span>
+          <button class="add-btn">Encomendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img c4">
+        <svg width="80" height="110" viewBox="0 0 80 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 90 Q10 50 15 20 Q40 5 65 20 Q70 50 65 90 Q40 105 15 90Z" stroke="#4E8C7E" stroke-width="2" fill="rgba(78,140,126,0.1)"/>
+          <path d="M25 75 Q15 45 22 25 Q40 14 58 25 Q65 45 55 75" stroke="#4E8C7E" stroke-width="1.5" fill="none"/>
+          <circle cx="40" cy="50" r="10" stroke="#4E8C7E" stroke-width="1.5" fill="rgba(78,140,126,0.2)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Capa de Almofada</h3>
+        <p>Capas em crochê com enchimento, diversas cores disponíveis sob encomenda.</p>
+        <div class="product-footer">
+          <span class="price">R$ 95</span>
+          <button class="add-btn">Encomendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img c5">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10 L60 35 L88 35 L66 54 L74 80 L50 63 L26 80 L34 54 L12 35 L40 35 Z" stroke="#4E8C7E" stroke-width="2" fill="rgba(78,140,126,0.15)"/>
+          <path d="M50 25 L56 42 L74 42 L60 52 L65 68 L50 58 L35 68 L40 52 L26 42 L44 42 Z" stroke="#4E8C7E" stroke-width="1" fill="rgba(78,140,126,0.2)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Enfeite de Parede</h3>
+        <p>Mandala decorativa para parede, fio encerado com acabamento perfeito.</p>
+        <div class="product-footer">
+          <span class="price">R$ 150</span>
+          <button class="add-btn">Encomendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img c6">
+        <svg width="100" height="90" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 70 Q30 10 50 30 Q70 50 90 10" stroke="#4E8C7E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="10" cy="70" r="8" fill="#4E8C7E" opacity="0.4"/>
+          <path d="M80 15 L90 10 L88 22" stroke="#4E8C7E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="35" cy="44" r="5" stroke="#4E8C7E" stroke-width="1.5" fill="rgba(78,140,126,0.2)"/>
+          <circle cx="60" cy="30" r="5" stroke="#4E8C7E" stroke-width="1.5" fill="rgba(78,140,126,0.2)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <h3>Fio Personalizado</h3>
+        <p>Escolha a peça dos seus sonhos! Fazemos sob encomenda com o seu toque.</p>
+        <div class="product-footer">
+          <span class="price">Sob consulta</span>
+          <button class="add-btn">Consultar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="processo">
+  <div class="process-header">
+    <div class="section-tag">Como funciona</div>
+    <h2>Do fio à sua porta</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round">
+          <path d="M14 4 C8 4 4 8 4 14 S8 24 14 24 S24 20 24 14"/>
+          <path d="M18 4 L24 4 L24 10"/>
+          <path d="M14 14 L24 4"/>
+        </svg>
+      </div>
+      <h3>Escolha sua peça</h3>
+      <p>Navegue pelo catálogo ou descreva o que imagina. Temos opções para todos os gostos.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 14 Q10 6 14 14 Q18 22 24 14"/>
+          <circle cx="14" cy="14" r="3"/>
+        </svg>
+      </div>
+      <h3>Personalize</h3>
+      <p>Escolha a cor, o tamanho e os detalhes. Cada peça é feita especialmente para você.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round">
+          <rect x="5" y="8" width="18" height="14" rx="3"/>
+          <path d="M5 13 L23 13"/>
+          <path d="M10 6 L10 10"/>
+          <path d="M18 6 L18 10"/>
+        </svg>
+      </div>
+      <h3>Aguarde com amor</h3>
+      <p>Produzimos em até 10 dias úteis. Você recebe atualizações em cada etapa.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 14 L11 19 L22 8"/>
+        </svg>
+      </div>
+      <h3>Receba e sorria</h3>
+      <p>Entregamos em toda a região com embalagem especial. Pronto para presentear!</p>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:var(--teal-dark);">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="60">
+    <path d="M0,30 C240,5 480,55 720,30 C960,5 1200,55 1440,30 L1440,60 L0,60 Z" fill="#FDFAF7"/>
+  </svg>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header">
+    <div class="section-tag" style="justify-content:center;">Depoimentos</div>
+    <h2>O que dizem as clientes</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>Encomendei um tapete mandala e fiquei completamente encantada. A qualidade é incrível, parece que saiu de uma loja de alto padrão. Já estou planejando minha próxima encomenda!</p>
+      <div class="tcard-author">
+        <div class="avatar">M</div>
+        <div class="author-info"><strong>Mariana Costa</strong><span>Natal, RN</span></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>Presenteei minha mãe com uma bolsa personalizada e ela amou demais! O atendimento da Perpétua é muito atencioso, tirou todas as minhas dúvidas com paciência e carinho.</p>
+      <div class="tcard-author">
+        <div class="avatar">A</div>
+        <div class="author-info"><strong>Ana Beatriz</strong><span>Mossoró, RN</span></div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>Os joguinhos americanos ficaram lindos na minha mesa! As cores eram exatamente as que pedi, e a entrega chegou bem antes do prazo. Recomendo muito a todos!</p>
+      <div class="tcard-author">
+        <div class="avatar">J</div>
+        <div class="author-info"><strong>Juliana Ferreira</strong><span>Parnamirim, RN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag">Vamos criar juntas</div>
+  <h2>Sua peça <em>única</em><br>está esperando</h2>
+  <p>Mande uma mensagem e conte como imagina sua peça dos sonhos. Adoramos ouvir cada ideia e transformá-la em realidade.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/5584999999999" class="btn-primary">💬 Falar no WhatsApp</a>
+    <a href="#pecas" class="btn-ghost">Ver catálogo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">perpétua<span>crochê</span></div>
+      <p>Artesanato feito com amor e dedicação, ponto a ponto, para deixar sua casa ainda mais bonita.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#pecas">Catálogo</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Peças</h4>
+      <ul>
+        <li><a href="#">Tapetes</a></li>
+        <li><a href="#">Bolsas</a></li>
+        <li><a href="#">Almofadas</a></li>
+        <li><a href="#">Enfeites</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">E-mail</a></li>
+        <li><a href="#">Natal, RN</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Perpétua Crochê — Todos os direitos reservados</p>
+    <div class="social-links">
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">wa</a>
+      <a href="#" class="social-link">fb</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 50 ? '14px 60px' : '22px 60px';
+  });
+
+  // Intersection Observer for fade-in sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .step, .tcard').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
